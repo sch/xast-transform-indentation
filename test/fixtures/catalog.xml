@@ -1,0 +1,12 @@
+<catalog version="1">
+  <book id="moby-dick">
+    <title>Moby-Dick</title>
+    <author>Herman Melville</author>
+    <summary>A whaling voyage, as told by <em>Ishmael</em>.</summary>
+  </book>
+  <book id="walden">
+    <title>Walden</title>
+    <author>Henry David Thoreau</author>
+    <summary>Two years beside <em>Walden Pond</em>.</summary>
+  </book>
+</catalog>

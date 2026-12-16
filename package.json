@@ -1,0 +1,54 @@
+{
+  "name": "xast-transform-indentation",
+  "version": "1.0.0",
+  "description": "Indent xast trees with whitespace text nodes, without touching text",
+  "keywords": [
+    "format",
+    "indent",
+    "pretty-print",
+    "unist",
+    "xast",
+    "xast-util",
+    "xml"
+  ],
+  "license": "MIT",
+  "author": "Adrian Schaedle <adrian@schaedle.dev>",
+  "files": [
+    "index.js",
+    "lib/",
+    "types/"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "prepack": "npm run build",
+    "test": "node --test",
+    "test:update": "node --test --test-update-snapshots",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@types/xast": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "eslint-plugin-jsdoc": "^65.8.4",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.0.2",
+    "xast-util-from-xml": "^4.0.0",
+    "xast-util-to-xml": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

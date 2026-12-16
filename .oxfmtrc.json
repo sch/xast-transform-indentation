@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": ["types/", "package-lock.json"],
+  "jsdoc": {
+    "addDefaultToDescription": false,
+    "descriptionWithDot": true,
+    "separateReturnsFromParam": true
+  }
+}

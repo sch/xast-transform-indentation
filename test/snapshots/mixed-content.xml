@@ -1,0 +1,4 @@
+<doc>
+  <p>Hello <b>world</b>, <i>again</i>!</p>
+  <p><![CDATA[ raw ]]><b/></p>
+</doc>
