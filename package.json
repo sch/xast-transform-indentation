@@ -1,6 +1,6 @@
 {
   "name": "xast-transform-indentation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Indent xast trees with whitespace text nodes, without touching text",
   "keywords": [
     "format",
