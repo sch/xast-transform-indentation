@@ -13,6 +13,10 @@
   ],
   "license": "MIT",
   "author": "Adrian Schaedle <adrian@schaedle.dev>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sch/xast-transform-indentation.git"
+  },
   "files": [
     "index.js",
     "lib/",
