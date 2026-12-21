@@ -58,9 +58,10 @@ the original, pass a copy, such as `structuredClone(tree)`.
 - A container that holds only elements, comments, and instructions gets each child on its
   own line, indented one level deeper. Whitespace already between its children is replaced,
   so indenting an already-indented tree gives the same result.
-- A container that holds text is left as it is. That includes CDATA, and text that is only
-  whitespace when it's the container's only content: the space in `<run> </run>` is text,
-  not layout.
+- A container that holds text is left as it is, along with everything inside it, so
+  `<p>Run <cmd><name>ls</name></cmd> now.</p>` stays on one line. Text includes CDATA, and
+  text that is only whitespace when it's the container's only content: the space in
+  `<run> </run>` is text, not layout.
 - Content under `xml:space="preserve"` is left as it is. A descendant with
   `xml:space="default"` can be indented again.
 
@@ -68,9 +69,9 @@ the original, pass a copy, such as `structuredClone(tree)`.
 
 - `indentable` (`(node: Root | Element) => boolean`, optional) — called for each container
   that would be indented, children before parents. Return `false` to leave that container
-  as it is; its descendants are still indented. Containers that hold text are never passed
-  in, so this is only needed for formats where whitespace between elements renders, such
-  as SVG `<text>`; see the [SVG example](#example-svg-text).
+  as it is; its descendants are still indented. Containers that hold text, and everything
+  inside them, are never passed in, so this is only needed for formats where whitespace
+  between elements renders, such as SVG `<text>`; see the [SVG example](#example-svg-text).
 - `indent` (`string` or `number`, default: `2`) — one level of indentation, as a string,
   such as `"\t"`, or a number of spaces.
 - `level` (`number`, default: `0`) — indentation level of `tree`. A root is transparent,
@@ -104,6 +105,9 @@ indentXast(tree, {
   <text x="36" y="26" font-family="monospace"><tspan font-weight="bold">indent</tspan><tspan>ation</tspan></text>
 </svg>
 ```
+
+`indentable` covers only the container it's asked about. If `<text>` could hold a `<tspan>`
+that holds only other `<tspan>`s, return `false` for `tspan` too.
 
 HTML-like inline markup, such as `<p><b>bold</b><i>italic</i></p>`, has the same problem.
 

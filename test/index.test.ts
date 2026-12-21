@@ -83,7 +83,8 @@ test("leaves containers alone when indentable returns false", (t) => {
 });
 
 test("asks indentable only about containers it would indent, children first", () => {
-  const xml = '<doc><list><item/></list><p>text</p><pre xml:space="preserve"><a/></pre></doc>';
+  const xml =
+    '<doc><list><item/></list><p>text <q><r/></q></p><pre xml:space="preserve"><a/></pre></doc>';
   const asked: string[] = [];
 
   indentXast(fromXml(xml), {
@@ -103,6 +104,17 @@ test("leaves mixed content unchanged even when opted in", (t) => {
   assert.equal(indent(mixed), mixed);
   assert.equal(indent(cdata), cdata);
   matchXml(t, indent(`<doc>${mixed}${cdata}</doc>`), "mixed-content");
+});
+
+test("leaves everything inside a container that holds text alone", (t) => {
+  const list = "<p>See <list><item/><item/></list> here</p>";
+
+  assert.equal(indent(list), list);
+  matchXml(
+    t,
+    indent("<doc><p>Run <cmd><name>ls</name><arg>-la</arg></cmd> to list files.</p></doc>"),
+    "inside-text",
+  );
 });
 
 test('respects xml:space="preserve" and nested xml:space="default"', (t) => {
